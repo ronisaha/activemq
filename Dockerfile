@@ -8,7 +8,8 @@ ENV ACTIVEMQ_DATA /data
 
 WORKDIR /opt
 
-RUN curl "https://www.apache.org/dyn/closer.cgi?filename=/activemq/${ACTIVEMQ_VERSION}/apache-activemq-${ACTIVEMQ_VERSION}-bin.tar.gz&action=download" -o download.tar.gz && \
+RUN dnf install -y tar gzip && dnf clean all && \
+    curl -fL "https://www.apache.org/dyn/closer.cgi?filename=/activemq/${ACTIVEMQ_VERSION}/apache-activemq-${ACTIVEMQ_VERSION}-bin.tar.gz&action=download" -o download.tar.gz && \
     tar zxvf download.tar.gz && ls && \
     rm download.tar.gz
 
